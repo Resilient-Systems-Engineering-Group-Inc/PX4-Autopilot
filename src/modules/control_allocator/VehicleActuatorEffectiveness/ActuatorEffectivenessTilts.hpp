@@ -56,12 +56,19 @@ public:
 		TowardsFront = 0,
 		TowardsRight = 90,
 	};
+	enum class Polarity : int32_t {
+		// This matches with the parameter
+		Normal = 1,
+		Reversed = -1,
+	};
+
 
 	struct Params {
 		Control control;
 		float min_angle;
 		float max_angle;
 		TiltDirection tilt_direction;
+		Polarity polarity;
 	};
 
 	ActuatorEffectivenessTilts(ModuleParams *parent);
@@ -89,6 +96,7 @@ private:
 		param_t min_angle;
 		param_t max_angle;
 		param_t tilt_direction;
+		param_t polarity;
 	};
 
 	ParamHandles _param_handles[MAX_COUNT];
